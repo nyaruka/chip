@@ -1,3 +1,6 @@
+## v26.3.7 (2026-12-02)
+ * Stop writing contacts_contact.is_active in tests
+
 ## v26.3.6 (2026-12-02)
  * Read contact and workspace deleted_on instead of is_active
  * Update dependencies
