@@ -64,8 +64,8 @@ func InsertVisitor(t *testing.T, rt *runtime.Runtime, ch *models.Channel, chatID
 
 	var contactID models.ContactID
 	err = rt.DB.GetContext(ctx, &contactID,
-		`INSERT INTO contacts_contact(org_id, is_active, status, uuid, created_on, modified_on, created_by_id, modified_by_id, name)
-		      VALUES($1, TRUE, 'A', $2, NOW(), NOW(), $3, $3, NULL) RETURNING id`,
+		`INSERT INTO contacts_contact(org_id, status, uuid, created_on, modified_on, created_by_id, modified_by_id, name)
+		      VALUES($1, 'A', $2, NOW(), NOW(), $3, $3, NULL) RETURNING id`,
 		ch.OrgID(), uuids.NewV4(), systemUserID(t, rt),
 	)
 	require.NoError(t, err)
@@ -87,7 +87,7 @@ func InsertVisitor(t *testing.T, rt *runtime.Runtime, ch *models.Channel, chatID
 func ReleaseContact(t *testing.T, rt *runtime.Runtime, visitor *models.Visitor) {
 	t.Helper()
 
-	_, err := rt.DB.ExecContext(context.Background(), `UPDATE contacts_contact SET is_active = FALSE, deleted_on = NOW() WHERE id = $1`, visitor.ContactID)
+	_, err := rt.DB.ExecContext(context.Background(), `UPDATE contacts_contact SET deleted_on = NOW() WHERE id = $1`, visitor.ContactID)
 	require.NoError(t, err)
 }
 
