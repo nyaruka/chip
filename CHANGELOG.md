@@ -1,3 +1,7 @@
+## v26.3.6 (2026-12-02)
+ * Read contact and workspace deleted_on instead of is_active
+ * Update dependencies
+
 ## v26.3.5 (2026-11-20)
  * Set a max lifetime on database connections
  * Run CI against PostgreSQL 18
