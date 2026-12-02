@@ -27,7 +27,7 @@ func (o *Org) Timezone() *time.Location {
 const sqlSelectOrg = `
 SELECT id, name, timezone
   FROM orgs_org
- WHERE id = $1 AND is_active`
+ WHERE id = $1 AND deleted_on IS NULL`
 
 // LoadOrg loads the active workspace with the given ID, or nil if there isn't one
 func LoadOrg(ctx context.Context, db DBorTx, id OrgID) (*Org, error) {
