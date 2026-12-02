@@ -129,7 +129,7 @@ func TestLoadOrg(t *testing.T) {
 	require.NoError(t, err)
 	assert.Nil(t, org)
 
-	rt.DB.MustExec(`UPDATE orgs_org SET is_active = FALSE WHERE id = $1`, testdb.Org2)
+	rt.DB.MustExec(`UPDATE orgs_org SET deleted_on = NOW() WHERE id = $1`, testdb.Org2)
 	org, err = models.LoadOrg(ctx, rt.DB, testdb.Org2)
 	require.NoError(t, err)
 	assert.Nil(t, org)

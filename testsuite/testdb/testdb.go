@@ -31,8 +31,8 @@ func InsertChannel(t *testing.T, rt *runtime.Runtime, orgID models.OrgID, uuid m
 	}
 
 	_, err := rt.DB.ExecContext(context.Background(),
-		`INSERT INTO channels_channel(uuid, org_id, channel_type, name, schemes, address, config, role, is_active, is_system, is_enabled, created_on, modified_on, created_by_id, modified_by_id)
-		      VALUES($1, $2, $3, 'WebChat', '{webchat}', '', $4, 'SR', TRUE, FALSE, TRUE, NOW(), NOW(), $5, $5)`,
+		`INSERT INTO channels_channel(uuid, org_id, channel_type, name, schemes, address, config, role, sync_state, tps, is_active, is_system, is_enabled, created_on, modified_on, created_by_id, modified_by_id)
+		      VALUES($1, $2, $3, 'WebChat', '{webchat}', '', $4, 'SR', '{}', 10, TRUE, FALSE, TRUE, NOW(), NOW(), $5, $5)`,
 		uuid, orgID, models.ChannelTypeWebChat, jsonx.MustMarshal(config), systemUserID(t, rt),
 	)
 	require.NoError(t, err)
@@ -64,8 +64,8 @@ func InsertVisitor(t *testing.T, rt *runtime.Runtime, ch *models.Channel, chatID
 
 	var contactID models.ContactID
 	err = rt.DB.GetContext(ctx, &contactID,
-		`INSERT INTO contacts_contact(org_id, is_active, status, uuid, created_on, modified_on, created_by_id, modified_by_id, name, ticket_count)
-		      VALUES($1, TRUE, 'A', $2, NOW(), NOW(), $3, $3, NULL, 0) RETURNING id`,
+		`INSERT INTO contacts_contact(org_id, is_active, status, uuid, created_on, modified_on, created_by_id, modified_by_id, name)
+		      VALUES($1, TRUE, 'A', $2, NOW(), NOW(), $3, $3, NULL) RETURNING id`,
 		ch.OrgID(), uuids.NewV4(), systemUserID(t, rt),
 	)
 	require.NoError(t, err)
@@ -87,7 +87,7 @@ func InsertVisitor(t *testing.T, rt *runtime.Runtime, ch *models.Channel, chatID
 func ReleaseContact(t *testing.T, rt *runtime.Runtime, visitor *models.Visitor) {
 	t.Helper()
 
-	_, err := rt.DB.ExecContext(context.Background(), `UPDATE contacts_contact SET is_active = FALSE WHERE id = $1`, visitor.ContactID)
+	_, err := rt.DB.ExecContext(context.Background(), `UPDATE contacts_contact SET is_active = FALSE, deleted_on = NOW() WHERE id = $1`, visitor.ContactID)
 	require.NoError(t, err)
 }
 
