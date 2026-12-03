@@ -1,3 +1,7 @@
+## v26.3.8 (2026-12-03)
+ * Read deleted_on to tell whether a channel is deleted, and test that it, not is_active, decides whether a channel loads
+ * Update test database dump
+
 ## v26.3.7 (2026-12-02)
  * Stop writing contacts_contact.is_active in tests
 
