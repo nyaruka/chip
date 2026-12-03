@@ -43,11 +43,11 @@ func InsertChannel(t *testing.T, rt *runtime.Runtime, orgID models.OrgID, uuid m
 	return ch
 }
 
-// DeactivateChannel deactivates the given channel, as releasing it on the platform does
+// DeactivateChannel soft deletes the given channel, as releasing it on the platform does
 func DeactivateChannel(t *testing.T, rt *runtime.Runtime, ch *models.Channel) {
 	t.Helper()
 
-	_, err := rt.DB.ExecContext(context.Background(), `UPDATE channels_channel SET is_active = FALSE WHERE id = $1`, ch.ID())
+	_, err := rt.DB.ExecContext(context.Background(), `UPDATE channels_channel SET is_active = FALSE, deleted_on = NOW() WHERE id = $1`, ch.ID())
 	require.NoError(t, err)
 }
 

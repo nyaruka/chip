@@ -93,7 +93,7 @@ func (c *Channel) configString(key string) string {
 const sqlSelectChannel = `
 SELECT id, uuid, org_id, config
   FROM channels_channel
- WHERE uuid = $1 AND channel_type = $2 AND is_active`
+ WHERE uuid = $1 AND channel_type = $2 AND deleted_on IS NULL`
 
 // LoadChannel loads the active webchat channel with the given UUID, or nil if there isn't one
 func LoadChannel(ctx context.Context, db DBorTx, uuid ChannelUUID) (*Channel, error) {
