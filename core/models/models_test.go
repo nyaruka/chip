@@ -38,7 +38,7 @@ func TestLoadChannel(t *testing.T) {
 	require.NoError(t, err)
 	assert.Nil(t, ch)
 
-	rt.DB.MustExec(`UPDATE channels_channel SET is_active = TRUE, channel_type = 'EX' WHERE uuid = $1`, plain.UUID())
+	rt.DB.MustExec(`UPDATE channels_channel SET deleted_on = NULL, channel_type = 'EX' WHERE uuid = $1`, plain.UUID())
 	ch, err = models.LoadChannel(ctx, rt.DB, plain.UUID())
 	require.NoError(t, err)
 	assert.Nil(t, ch)
