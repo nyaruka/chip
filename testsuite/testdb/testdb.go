@@ -31,8 +31,8 @@ func InsertChannel(t *testing.T, rt *runtime.Runtime, orgID models.OrgID, uuid m
 	}
 
 	_, err := rt.DB.ExecContext(context.Background(),
-		`INSERT INTO channels_channel(uuid, org_id, channel_type, name, schemes, address, config, role, sync_state, tps, is_active, is_system, is_enabled, created_on, modified_on, created_by_id, modified_by_id)
-		      VALUES($1, $2, $3, 'WebChat', '{webchat}', '', $4, 'SR', '{}', 10, TRUE, FALSE, TRUE, NOW(), NOW(), $5, $5)`,
+		`INSERT INTO channels_channel(uuid, org_id, channel_type, name, schemes, address, config, role, sync_state, tps, is_system, is_enabled, created_on, modified_on, created_by_id, modified_by_id)
+		      VALUES($1, $2, $3, 'WebChat', '{webchat}', '', $4, 'SR', '{}', 10, FALSE, TRUE, NOW(), NOW(), $5, $5)`,
 		uuid, orgID, models.ChannelTypeWebChat, jsonx.MustMarshal(config), systemUserID(t, rt),
 	)
 	require.NoError(t, err)
@@ -47,7 +47,7 @@ func InsertChannel(t *testing.T, rt *runtime.Runtime, orgID models.OrgID, uuid m
 func DeactivateChannel(t *testing.T, rt *runtime.Runtime, ch *models.Channel) {
 	t.Helper()
 
-	_, err := rt.DB.ExecContext(context.Background(), `UPDATE channels_channel SET is_active = FALSE, deleted_on = NOW() WHERE id = $1`, ch.ID())
+	_, err := rt.DB.ExecContext(context.Background(), `UPDATE channels_channel SET deleted_on = NOW() WHERE id = $1`, ch.ID())
 	require.NoError(t, err)
 }
 

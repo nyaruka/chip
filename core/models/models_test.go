@@ -38,7 +38,7 @@ func TestLoadChannel(t *testing.T) {
 	require.NoError(t, err)
 	assert.Nil(t, ch)
 
-	// deleted_on is what decides it, not is_active
+	// clearing deleted_on restores it
 	rt.DB.MustExec(`UPDATE channels_channel SET deleted_on = NULL WHERE uuid = $1`, plain.UUID())
 	ch, err = models.LoadChannel(ctx, rt.DB, plain.UUID())
 	require.NoError(t, err)
