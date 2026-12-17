@@ -1,3 +1,11 @@
+## v26.3.9 (2026-12-17)
+ * Update gocommon to v1.102.2 and phonenumbers to v2.1.2
+ * Use a GitHub App token for CLA signatures instead of a personal access token
+ * Pull CI images through mirror.gcr.io
+ * Limit the permissions of workflow tokens
+ * Let Code Review run on PRs opened by the Roost agents
+ * Stop naming channels_channel.is_active in tests
+
 ## v26.3.8 (2026-12-03)
  * Read deleted_on to tell whether a channel is deleted, and test that it, not is_active, decides whether a channel loads
  * Update test database dump
